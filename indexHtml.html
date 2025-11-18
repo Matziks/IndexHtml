@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Meu Blog - Inspirações & Projetos</title>
+  <meta name="description" content="Blog sobre design, arquitetura, tecnologia e processos criativos.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* dark blue-gray */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#7c3aed; /* purple */
+      --accent-2:#06b6d4; /* teal */
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --max-w:1100px;
+      --ff: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    /* Reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      background:linear-gradient(180deg,var(--bg),#071021 80%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
+      display:flex;justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-w);
+    }
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:20px;margin-bottom:28px;
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{
+      width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-weight:800;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:white;font-size:20px;box-shadow:0 6px 20px rgba(12,12,30,0.6)
+    }
+    h1.site-title{font-size:20px;margin:0}
+    p.tagline{margin:0;color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px}
+    nav a:hover{background:var(--glass);color:var(--accent)}
+
+    .controls{display:flex;gap:8px;align-items:center}
+    .search{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:10px;color:var(--muted)}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;padding:9px 12px;border-radius:10px;color:white;font-weight:700;cursor:pointer}
+
+    .hero{
+      background:linear-gradient(90deg, rgba(124,58,237,0.08), rgba(6,182,212,0.04));
+      border-radius:var(--radius);padding:26px;margin-bottom:22px;display:grid;grid-template-columns:1fr 260px;gap:20px;align-items:center
+    }
+    .hero h2{margin:0 0 8px 0;font-size:24px}
+    .hero p{margin:0;color:var(--muted)}
+    .hero .cta{margin-top:12px}
+
+    main{display:grid;grid-template-columns:1fr 320px;gap:22px}
+    .posts{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)
+    }
+    .thumb{height:150px;border-radius:10px;background:linear-gradient(135deg,#15303a,#0b2330);display:flex;align-items:flex-end;padding:12px;color:white;font-weight:700}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .meta .cat{font-size:12px;color:var(--accent)}
+    .meta .date{font-size:12px;color:var(--muted)}
+    .excerpt{color:var(--muted);font-size:14px;margin-top:10px}
+
+    aside .card{position:sticky;top:20px}
+    .about h3{margin:0 0 6px 0}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:13px;color:var(--muted)}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* single-post modal / preview */
+    .preview{display:none;position:fixed;inset:0;background:rgba(2,6,23,0.7);place-items:center;padding:24px}
+    .preview.open{display:grid}
+    .preview .modal{width:min(900px,96%);background:#05070a;padding:22px;border-radius:16px}
+    .preview .modal h2{margin-top:0}
+
+    /* responsiveness */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      main{grid-template-columns:1fr}
+      .posts{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    @media (max-width:480px){
+      .logo{width:46px;height:46px;font-size:18px}
+      header{gap:10px}
+      body{padding:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">MB</div>
+        <div>
+          <h1 class="site-title">Meu Blog</h1>
+          <p class="tagline">Inspirações sobre design, arquitetura e tecnologia</p>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#">Início</a>
+        <a href="#">Artigos</a>
+        <a href="#">Sobre</a>
+        <a href="#">Contato</a>
+      </nav>
+
+      <div class="controls">
+        <input class="search" placeholder="Pesquisar..." aria-label="Pesquisar">
+        <button class="btn" id="newPost">Novo artigo</button>
+      </div>
+    </header>
+
+    <section class="hero card">
+      <div>
+        <h2>Bem-vindo ao Meu Blog</h2>
+        <p>Exploro processos criativos, dicas de fluxo de trabalho, reviews rápidos de ferramentas e estudos de caso. Posts novos toda semana.</p>
+        <div class="cta">
+          <button class="btn" onclick="openPreview('Como organizar seu fluxo de trabalho')">Ler último artigo</button>
+        </div>
+      </div>
+      <div class="card" style="background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);">
+        <h3 style="margin-top:0">Assine a newsletter</h3>
+        <p class="excerpt">Receba um resumo mensal com as melhores ferramentas, leituras e templates direto no seu e-mail.</p>
+        <form style="margin-top:10px;display:flex;gap:8px">
+          <input placeholder="seu@email.com" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+          <button class="btn" type="button">Inscrever</button>
+        </form>
+      </div>
+    </section>
+
+    <main>
+      <section class="posts">
+        <!-- post 1 -->
+        <article class="card">
+          <div class="thumb">Como organizar seu fluxo de trabalho</div>
+          <div class="meta">
+            <div class="cat">Produtividade</div>
+            <div class="date">Nov 12, 2025</div>
+          </div>
+          <h3 style="margin:10px 0 6px 0">Como organizar seu fluxo de trabalho</h3>
+          <p class="excerpt">Um passo a passo prático para estruturar projetos, priorizar tarefas e reduzir retrabalho — com exemplos reais.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <button class="btn" onclick="openPreview('Como organizar seu fluxo de trabalho')">Ler</button>
+            <div style="color:var(--muted);font-size:13px">Leitura: 6 min</div>
+          </div>
+        </article>
+
+        <!-- post 2 -->
+        <article class="card">
+          <div class="thumb">Ferramentas essenciais para arquitetos</div>
+          <div class="meta">
+            <div class="cat">Ferramentas</div>
+            <div class="date">Out 28, 2025</div>
+          </div>
+          <h3 style="margin:10px 0 6px 0">Ferramentas essenciais para arquitetos</h3>
+          <p class="excerpt">Softwares e plugins que agilizam modelagem e documentação — e como escolher a placa de vídeo certa.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <button class="btn" onclick="openPreview('Ferramentas essenciais para arquitetos')">Ler</button>
+            <div style="color:var(--muted);font-size:13px">Leitura: 8 min</div>
+          </div>
+        </article>
+
+        <!-- post 3 -->
+        <article class="card">
+          <div class="thumb">Design sustentável em 5 passos</div>
+          <div class="meta">
+            <div class="cat">Sustentabilidade</div>
+            <div class="date">Set 09, 2025</div>
+          </div>
+          <h3 style="margin:10px 0 6px 0">Design sustentável em 5 passos</h3>
+          <p class="excerpt">Práticas simples para reduzir impacto ambiental sem sacrificar a qualidade do projeto.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <button class="btn" onclick="openPreview('Design sustentável em 5 passos')">Ler</button>
+            <div style="color:var(--muted);font-size:13px">Leitura: 5 min</div>
+          </div>
+        </article>
+
+        <!-- post 4 -->
+        <article class="card">
+          <div class="thumb">Criando apresentações que impressionam</div>
+          <div class="meta">
+            <div class="cat">Comunicação</div>
+            <div class="date">Ago 20, 2025</div>
+          </div>
+          <h3 style="margin:10px 0 6px 0">Criando apresentações que impressionam</h3>
+          <p class="excerpt">Dicas de hierarquia visual, narrativas e uso de imagens para elevar suas apresentações.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <button class="btn" onclick="openPreview('Criando apresentações que impressionam')">Ler</button>
+            <div style="color:var(--muted);font-size:13px">Leitura: 7 min</div>
+          </div>
+        </article>
+      </section>
+
+      <aside>
+        <div class="card about">
+          <h3>Sobre o autor</h3>
+          <p class="excerpt">Sou designer e arquiteto com interesse em workflows digitais e ferramentas que tornam o processo mais criativo e eficiente.</p>
+          <div class="tags">
+            <div class="tag">Design</div>
+            <div class="tag">Arquitetura</div>
+            <div class="tag">Revit</div>
+            <div class="tag">Produtividade</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h4 style="margin:0 0 8px 0">Categorias</h4>
+          <ul style="margin:0;padding:0;list-style:none;color:var(--muted)">
+            <li style="padding:6px 0">• Ferramentas</li>
+            <li style="padding:6px 0">• Processos</li>
+            <li style="padding:6px 0">• Sustentabilidade</li>
+            <li style="padding:6px 0">• Comunicação</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h4 style="margin:0 0 8px 0">Mais lidos</h4>
+          <ol style="margin:0;padding-left:18px;color:var(--muted)">
+            <li style="padding:6px 0">Fluxo de trabalho para projetos rápidos</li>
+            <li style="padding:6px 0">Escolhendo a placa de vídeo certa</li>
+            <li style="padding:6px 0">Como montar um portfólio online</li>
+          </ol>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>© 2025 Meu Blog — Feito com carinho. <span style="color:var(--muted)">Siga nas redes: @meublog</span></p>
+    </footer>
+
+    <!-- Preview modal -->
+    <div id="preview" class="preview" aria-hidden="true">
+      <div class="modal card">
+        <button style="float:right;background:transparent;border:none;color:var(--muted);font-weight:700;cursor:pointer" onclick="closePreview()">Fechar</button>
+        <h2 id="previewTitle">Título do artigo</h2>
+        <p class="excerpt">Publicado em <span id="previewDate">Nov 12, 2025</span> • Leitura: 6 min</p>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+        <div id="previewContent">
+          <p>Este é um exemplo de conteúdo. Substitua por seu texto real. Aqui você pode incluir imagens, trechos de código, listas, citações e muito mais.</p>
+          <h3>Estrutura sugerida</h3>
+          <ul>
+            <li>Introdução — Apresente o problema ou contexto.</li>
+            <li>Desenvolvimento — Liste passos, ferramentas, exemplos práticos.</li>
+            <li>Conclusão — Resumo e call-to-action (inscrever, baixar, seguir).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const preview = document.getElementById('preview');
+    function openPreview(title){
+      document.getElementById('previewTitle').textContent = title;
+      document.getElementById('previewDate').textContent = new Date().toLocaleDateString('pt-BR');
+      preview.classList.add('open');
+      preview.setAttribute('aria-hidden','false');
+    }
+    function closePreview(){
+      preview.classList.remove('open');
+      preview.setAttribute('aria-hidden','true');
+    }
+
+    // Quick stub: open editor when clicking "Novo artigo" — replace with your CMS integration
+    document.getElementById('newPost').addEventListener('click', ()=>{
+      openPreview('Rascunho: Novo artigo');
+      document.getElementById('previewContent').innerHTML = '<p>Escreva seu artigo aqui... (exemplo de rascunho)</p>';
+    });
+  </script>
+</body>
+</html>
